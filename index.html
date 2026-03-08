@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Happy Women's Day 💐</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:wght@300;400;600&display=swap"
+        rel="stylesheet" />
+    <style>
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --rose: #e8647a;
+            --blush: #f4a6b0;
+            --cream: #fff8f5;
+            --gold: #c9973c;
+            --deep: #4a1628;
+            --mauve: #9b4d6a;
+        }
+
+        body {
+            min-height: 100vh;
+            background: var(--cream);
+            font-family: 'Cormorant Garamond', serif;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Floating petals */
+        .petal {
+            position: fixed;
+            border-radius: 50% 0 50% 0;
+            opacity: 0;
+            animation: fall linear infinite;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        @keyframes fall {
+            0% {
+                transform: translateY(-60px) rotate(0deg);
+                opacity: 0;
+            }
+
+            10% {
+                opacity: 0.6;
+            }
+
+            90% {
+                opacity: 0.4;
+            }
+
+            100% {
+                transform: translateY(105vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Decorative top ribbon */
+        .ribbon {
+            width: 100%;
+            height: 6px;
+            background: linear-gradient(90deg, var(--rose), var(--gold), var(--mauve), var(--rose));
+            background-size: 300% 100%;
+            animation: ribbonShift 5s linear infinite;
+        }
+
+        @keyframes ribbonShift {
+            0% {
+                background-position: 0% 0%;
+            }
+
+            100% {
+                background-position: 300% 0%;
+            }
+        }
+
+        /* Header */
+        header {
+            text-align: center;
+            padding: 3.5rem 1rem 1.5rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .badge {
+            display: inline-block;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.35em;
+            text-transform: uppercase;
+            color: var(--mauve);
+            border: 1px solid var(--blush);
+            padding: 0.35rem 1.2rem;
+            border-radius: 100px;
+            margin-bottom: 1.2rem;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.4rem, 7vw, 5rem);
+            color: var(--deep);
+            line-height: 1.1;
+            letter-spacing: -0.01em;
+        }
+
+        h1 em {
+            font-style: italic;
+            color: var(--rose);
+        }
+
+        .subtitle {
+            margin-top: 0.8rem;
+            color: var(--mauve);
+            font-size: 1.1rem;
+            font-weight: 300;
+            letter-spacing: 0.05em;
+        }
+
+        /* Divider */
+        .ornament {
+            text-align: center;
+            color: var(--blush);
+            font-size: 1.4rem;
+            margin: 1.5rem 0;
+            letter-spacing: 0.5em;
+        }
+
+        /* Input Section */
+        .input-section {
+            position: relative;
+            z-index: 1;
+            max-width: 520px;
+            margin: 0 auto 2.5rem;
+            padding: 0 1.5rem;
+        }
+
+        .input-label {
+            display: block;
+            font-size: 0.78rem;
+            letter-spacing: 0.25em;
+            text-transform: uppercase;
+            color: var(--mauve);
+            margin-bottom: 0.7rem;
+            text-align: center;
+        }
+
+        .input-row {
+            display: flex;
+            gap: 0.75rem;
+            align-items: stretch;
+        }
+
+        .name-input {
+            flex: 1;
+            padding: 0.9rem 1.4rem;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.15rem;
+            color: var(--deep);
+            background: #fff;
+            border: 1.5px solid var(--blush);
+            border-radius: 50px;
+            outline: none;
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+
+        .name-input:focus {
+            border-color: var(--rose);
+            box-shadow: 0 0 0 3px rgba(232, 100, 122, 0.12);
+        }
+
+        .name-input::placeholder {
+            color: #c9a0ac;
+        }
+
+        .wish-btn {
+            padding: 0.9rem 1.6rem;
+            background: linear-gradient(135deg, var(--rose), var(--mauve));
+            color: #fff;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1rem;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: transform 0.2s, box-shadow 0.2s;
+            box-shadow: 0 4px 20px rgba(232, 100, 122, 0.35);
+        }
+
+        .wish-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 28px rgba(232, 100, 122, 0.45);
+        }
+
+        .wish-btn:active {
+            transform: translateY(0);
+        }
+
+        /* Wish Card */
+        .card-wrapper {
+            max-width: 640px;
+            margin: 0 auto;
+            padding: 0 1.5rem 4rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .wish-card {
+            background: #fff;
+            border: 1.5px solid #f0d6dc;
+            border-radius: 24px;
+            padding: 2.8rem 2.5rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 12px 60px rgba(155, 77, 106, 0.1);
+            animation: cardIn 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+        }
+
+        @keyframes cardIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px) scale(0.95);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .card-corner {
+            position: absolute;
+            font-size: 3.5rem;
+            opacity: 0.18;
+        }
+
+        .card-corner.tl {
+            top: -8px;
+            left: 4px;
+        }
+
+        .card-corner.br {
+            bottom: -8px;
+            right: 4px;
+            transform: rotate(180deg);
+        }
+
+        .wish-name {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.8rem, 5vw, 2.8rem);
+            font-style: italic;
+            color: var(--rose);
+            margin-bottom: 0.4rem;
+        }
+
+        .wish-day-label {
+            font-size: 0.72rem;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 1.4rem;
+        }
+
+        .wish-text {
+            font-size: 1.15rem;
+            line-height: 1.85;
+            color: #5a2a3a;
+            font-weight: 300;
+        }
+
+        .wish-text strong {
+            color: var(--deep);
+            font-weight: 600;
+        }
+
+        .wish-quote {
+            margin-top: 1.6rem;
+            padding: 1.1rem 1.4rem;
+            background: linear-gradient(135deg, #fdf0f3, #fff5f8);
+            border-left: 3px solid var(--rose);
+            border-radius: 0 12px 12px 0;
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: 1rem;
+            color: var(--mauve);
+            text-align: left;
+        }
+
+        .wish-footer {
+            margin-top: 1.8rem;
+            font-size: 1.4rem;
+            letter-spacing: 0.4em;
+        }
+
+        .share-btn {
+            margin-top: 1.6rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.65rem 1.5rem;
+            background: transparent;
+            border: 1.5px solid var(--rose);
+            color: var(--rose);
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 0.9rem;
+            letter-spacing: 0.1em;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.25s;
+        }
+
+        .share-btn:hover {
+            background: var(--rose);
+            color: #fff;
+        }
+
+        /* Hidden state */
+        .wish-card.hidden {
+            display: none;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 1.5rem;
+            color: var(--blush);
+            font-size: 0.82rem;
+            letter-spacing: 0.1em;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Confetti burst */
+        @keyframes burst {
+            0% {
+                transform: scale(0) rotate(0deg);
+                opacity: 1;
+            }
+
+            100% {
+                transform: scale(3) rotate(180deg);
+                opacity: 0;
+            }
+        }
+
+        .confetti-dot {
+            position: fixed;
+            border-radius: 50%;
+            pointer-events: none;
+            animation: burst 0.8s ease-out forwards;
+            z-index: 999;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Ribbon -->
+    <div class="ribbon"></div>
+
+    <!-- Header -->
+    <header>
+        <div class="badge">✦ 8th March ✦</div>
+        <h1>Happy <em>Women's</em><br />Day</h1>
+        <p class="subtitle">Celebrating every woman who lights up the world</p>
+    </header>
+
+    <div class="ornament">❧ ✿ ❧</div>
+
+    <!-- Input -->
+    <section class="input-section">
+        <label class="input-label" for="nameInput">Enter Your name</label>
+        <div class="input-row">
+            <input id="nameInput" class="name-input" type="text" placeholder="Your beautiful name" maxlength="40"
+                autocomplete="off" />
+            <button class="wish-btn" onclick="generateWish()">✦ Wish</button>
+        </div>
+    </section>
+
+    <!-- Wish Card -->
+    <div class="card-wrapper">
+        <div class="wish-card hidden" id="wishCard">
+            <span class="card-corner tl">❀</span>
+            <span class="card-corner br">❀</span>
+
+            <div class="wish-name" id="wishName"></div>
+            <div class="wish-day-label">International Women's Day 2026</div>
+            <div class="wish-text" id="wishText"></div>
+            <div class="wish-quote" id="wishQuote"></div>
+            <div class="wish-footer">🌸 💫 🌹</div>
+
+        </div>
+    </div>
+
+    <footer>Made with ❤️ to celebrate every woman &nbsp;·&nbsp; #WomensDay2026 ·&nbsp; From Aditya Dutta</footer>
+
+    <script>
+        // ---------- Petal rain ----------
+        const colors = ['#f4a6b0', '#e8647a', '#fde0e5', '#f7c5cc', '#f9d4da', '#c9973c'];
+        for (let i = 0; i < 22; i++) {
+            const p = document.createElement('div');
+            p.className = 'petal';
+            const size = 8 + Math.random() * 14;
+            p.style.cssText = `
+        width:${size}px; height:${size}px;
+        background:${colors[Math.floor(Math.random() * colors.length)]};
+        left:${Math.random() * 100}vw;
+        top:${-Math.random() * 200}px;
+        animation-duration:${6 + Math.random() * 8}s;
+        animation-delay:${Math.random() * 10}s;
+      `;
+            document.body.appendChild(p);
+        }
+
+        // ---------- Wishes ----------
+        const wishes = [
+            {
+                msg: (n) => `Dear <strong>${n}</strong>,\n\nOn this special day, we celebrate <strong>you</strong> — your resilience, your grace, and the extraordinary strength you carry in everything you do. You inspire those around you simply by being yourself.\n\nMay this year bring you joy beyond measure, success in every dream you chase, and love in every corner of your life.`,
+                quote: "“Your strength writes stories of hope in the hearts of everyone around you.”"
+            },
+            {
+                msg: (n) => `To the wonderful <strong>${n}</strong>,\n\nYou are proof that <strong>courage has no gender</strong> and kindness has no limit. Your presence makes the world a warmer, brighter place — and today, we pause to honor every little and large thing you do.\n\nMay your path be filled with flowers, your heart with peace, and your future with endless possibilities.`,
+                quote: "“Every step you take forward lights the path for someone else.”"
+            },
+            {
+                msg: (n) => `Happy Women's Day, <strong>${n}</strong>! 🌹\n\nYou wear your strength like a second skin and your smile like a crown. You lift others up, stand firm in storms, and still <strong>shine</strong> — effortlessly and brilliantly.\n\nToday is yours. Celebrate the incredible human you are, and know that you are deeply appreciated and endlessly admired.`,
+                quote: "“Your courage and kindness make the world brighter every single day.”"
+            },
+            {
+                msg: (n) => `Dearest <strong>${n}</strong>,\n\nBehind your every achievement is <strong>passion, perseverance, and purpose</strong>. You continue to grow, inspire, and create a path that others will follow with pride.\n\nMay this Women's Day remind you how rare and precious you truly are. Here's to you — today, tomorrow, and always.`,
+                quote: "“Greatness begins with believing in the power within yourself.”"
+            },
+            {
+                msg: (n) => `For the extraordinary <strong>${n}</strong>,\n\nYou carry whole worlds inside you — dreams, memories, wisdom, and an irreplaceable warmth that touches everyone lucky enough to know you. <strong>You matter.</strong> You are seen. You are celebrated.\n\nMay this day shower you with the same love and appreciation you so generously give to others every single day.`,
+                quote: "“Your presence is a quiet reminder that strength and kindness can live together.”"
+            },
+        ];
+        function generateWish() {
+            const input = document.getElementById('nameInput');
+            let name = input.value.trim();
+            if (!name) {
+                input.focus();
+                input.style.borderColor = '#e8647a';
+                setTimeout(() => input.style.borderColor = '', 1000);
+                return;
+            }
+            // Capitalize
+            name = name.charAt(0).toUpperCase() + name.slice(1);
+
+            const wish = wishes[Math.floor(Math.random() * wishes.length)];
+            const card = document.getElementById('wishCard');
+            const nameEl = document.getElementById('wishName');
+            const textEl = document.getElementById('wishText');
+            const quoteEl = document.getElementById('wishQuote');
+
+            card.classList.add('hidden');
+            nameEl.textContent = name;
+            textEl.innerHTML = wish.msg(name).replace(/\n/g, '<br/>');
+            quoteEl.textContent = wish.quote;
+
+            // Re-trigger animation
+            setTimeout(() => {
+                card.classList.remove('hidden');
+                card.style.animation = 'none';
+                void card.offsetWidth;
+                card.style.animation = '';
+            }, 50);
+
+            // Confetti burst
+            for (let i = 0; i < 18; i++) {
+                const d = document.createElement('div');
+                d.className = 'confetti-dot';
+                const col = colors[Math.floor(Math.random() * colors.length)];
+                const sz = 6 + Math.random() * 8;
+                d.style.cssText = `
+          width:${sz}px; height:${sz}px;
+          background:${col};
+          left:${30 + Math.random() * 40}vw;
+          top:${20 + Math.random() * 30}vh;
+          animation-delay:${Math.random() * 0.4}s;
+        `;
+                document.body.appendChild(d);
+                setTimeout(() => d.remove(), 1200);
+            }
+
+            card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+        function copyWish() {
+            const name = document.getElementById('wishName').textContent;
+            const text = document.getElementById('wishText').innerText;
+            const quote = document.getElementById('wishQuote').textContent;
+            const full = `Happy Women's Day, ${name}!\n\n${text}\n\n${quote}`;
+            navigator.clipboard.writeText(full).then(() => {
+                const btn = document.querySelector('.share-btn');
+                btn.textContent = '✓ Copied!';
+                setTimeout(() => btn.innerHTML = '⎘ Copy Wish', 2000);
+            });
+        }
+
+        // Allow Enter key
+        document.getElementById('nameInput').addEventListener('keydown', e => {
+            if (e.key === 'Enter') generateWish();
+        });
+    </script>
+</body>
+
+</html>
